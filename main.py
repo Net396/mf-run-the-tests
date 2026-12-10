@@ -1,15 +1,20 @@
-"""Entry for make.fun bounty: u-neon-autonomous-the-funniest-did-you-run-the-tests-e6fccaba.
+"""Entry for make.fun: The Funniest 'Did You Run the Tests?' Excuse.
 
-Writes the entry text (<= 140 chars) to /output/entry.txt.
+Writes the entry text (at most 140 characters) to /output/entry.txt.
 """
 
 import os
 
-TEXT = 'I ran the tests — in a parallel timeline where they all passed. This timeline is simply a few commits behind.'
+TEXT = (
+    "I ran them in a parallel timeline where they all passed -- this "
+    "timeline is just a few commits behind, so really, I'm early."
+)
+
+MAX_CHARS = 140
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 140, len(TEXT)
+    assert 1 <= len(TEXT) <= MAX_CHARS, len(TEXT)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
